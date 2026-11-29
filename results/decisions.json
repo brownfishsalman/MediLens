@@ -1,0 +1,124 @@
+{
+  "router": {
+    "needs_qat_after_ptq": false,
+    "test_flags": {
+      "ptq": [],
+      "qat": null,
+      "qat2": null
+    },
+    "validation": {
+      "int8": {
+        "class_balanced_agreement": 0.9981684383661109,
+        "worst_sensitivity_change": -0.0040322580645161255,
+        "accuracy_change": -0.0022120129317679815
+      }
+    },
+    "shipped": "int8"
+  },
+  "skin": {
+    "needs_qat_after_ptq": true,
+    "test_flags": {
+      "ptq": [
+        "mel",
+        "nv",
+        "bcc",
+        "df",
+        "vasc",
+        "overall"
+      ],
+      "qat": [
+        "bkl"
+      ],
+      "qat2": [
+        "mel",
+        "bcc",
+        "df"
+      ]
+    },
+    "validation": {
+      "int8": {
+        "class_balanced_agreement": 0.7772025830742914,
+        "worst_sensitivity_change": -0.19270833333333337,
+        "accuracy_change": -0.05017103762827824
+      },
+      "qat_int8": {
+        "class_balanced_agreement": 0.8483244793475714,
+        "worst_sensitivity_change": -0.06282722513089001,
+        "accuracy_change": 0.015963511972634015
+      },
+      "qat2_int8": {
+        "class_balanced_agreement": 0.8967891001192498,
+        "worst_sensitivity_change": -0.10000000000000009,
+        "accuracy_change": 0.010262257696693311
+      }
+    },
+    "shipped": "qat2_int8"
+  },
+  "chest_xray": {
+    "needs_qat_after_ptq": true,
+    "test_flags": {
+      "ptq": [
+        "NORMAL",
+        "overall"
+      ],
+      "qat": [
+        "NORMAL",
+        "overall"
+      ],
+      "qat2": [
+        "NORMAL",
+        "overall"
+      ]
+    },
+    "validation": {
+      "int8": {
+        "class_balanced_agreement": 0.9293478260869565,
+        "worst_sensitivity_change": -0.125,
+        "accuracy_change": -0.022849462365591378
+      },
+      "qat_int8": {
+        "class_balanced_agreement": 0.9772418478260869,
+        "worst_sensitivity_change": -0.03645833333333326,
+        "accuracy_change": -0.008064516129032251
+      },
+      "qat2_int8": {
+        "class_balanced_agreement": 0.9825634057971014,
+        "worst_sensitivity_change": -0.02083333333333326,
+        "accuracy_change": -0.0026881720430107503
+      }
+    },
+    "shipped": "qat2_int8"
+  },
+  "brain_mri": {
+    "needs_qat_after_ptq": true,
+    "test_flags": {
+      "ptq": [
+        "glioma",
+        "meningioma",
+        "overall"
+      ],
+      "qat": [
+        "glioma"
+      ],
+      "qat2": []
+    },
+    "validation": {
+      "int8": {
+        "class_balanced_agreement": 0.9577846048813791,
+        "worst_sensitivity_change": -0.10752688172043012,
+        "accuracy_change": -0.029677419354838697
+      },
+      "qat_int8": {
+        "class_balanced_agreement": 0.989781746031746,
+        "worst_sensitivity_change": -0.010000000000000009,
+        "accuracy_change": -0.003870967741935516
+      },
+      "qat2_int8": {
+        "class_balanced_agreement": 0.9936044973544973,
+        "worst_sensitivity_change": -0.010582010582010581,
+        "accuracy_change": -0.005161290322580614
+      }
+    },
+    "shipped": "qat2_int8"
+  }
+}

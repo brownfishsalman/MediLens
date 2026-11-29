@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Photos taken with the camera go to cache/camera/ and are replaced by the next one. -->
+    <cache-path name="camera" path="camera/" />
+</paths>

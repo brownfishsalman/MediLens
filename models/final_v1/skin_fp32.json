@@ -1,0 +1,58 @@
+{
+  "task": "skin",
+  "classes": [
+    "mel",
+    "nv",
+    "bcc",
+    "akiec",
+    "bkl",
+    "df",
+    "vasc"
+  ],
+  "class_names": [
+    "melanoma",
+    "mole (nevus)",
+    "basal cell carcinoma",
+    "actinic keratosis / SCC",
+    "benign keratosis",
+    "dermatofibroma",
+    "vascular lesion"
+  ],
+  "input": "image",
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "layout": "NCHW, RGB, float32",
+  "output": "logits (apply softmax)",
+  "preprocess": {
+    "resize_shorter_side": 256,
+    "resize": "bilinear, antialiased",
+    "center_crop": 224,
+    "scale": "pixel / 255",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "precision": "float32",
+  "quantization": null,
+  "test_accuracy": 0.8013659647125783,
+  "test_sensitivity": {
+    "mel": 0.6467065868263473,
+    "nv": 0.8557013118062563,
+    "bcc": 0.8051282051282052,
+    "akiec": 0.6629213483146067,
+    "bkl": 0.7947368421052632,
+    "df": 0.5,
+    "vasc": 0.9
+  }
+}

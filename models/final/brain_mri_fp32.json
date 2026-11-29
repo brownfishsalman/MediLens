@@ -1,0 +1,58 @@
+{
+  "task": "brain_mri",
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "class_names": [
+    "glioma",
+    "meningioma",
+    "no tumour",
+    "pituitary tumour"
+  ],
+  "input": "image",
+  "input_shape": [
+    1,
+    3,
+    384,
+    384
+  ],
+  "layout": "NCHW, RGB, float32",
+  "output": "logits (apply softmax)",
+  "preprocess": {
+    "stored_shorter_side": 438,
+    "stored_resize": "Lanczos",
+    "stored_format": "JPEG quality 95",
+    "resize_shorter_side": 438,
+    "resize": "bilinear, antialiased",
+    "center_crop": 384,
+    "scale": "pixel / 255",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "tta": "hflip",
+  "tta_help": "none: one run. hflip: also run the left-right mirror image and average the two softmax outputs. flips4: also upside down and both.",
+  "temperature": 0.5499748397095722,
+  "temperature_help": "divide the logits by this before softmax (calibrated confidence; never changes the predicted class)",
+  "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+  "version": "v2",
+  "test_accuracy": 0.9598885793871866,
+  "test_balanced_accuracy": 0.9622945761112849,
+  "test_sensitivity": {
+    "glioma": 0.9124236252545825,
+    "meningioma": 0.9437229437229437,
+    "notumor": 0.9973890339425587,
+    "pituitary": 0.9956427015250545
+  },
+  "test_note": "PyTorch FP32 with tta=hflip on 1795 test images"
+}

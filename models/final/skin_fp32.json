@@ -1,0 +1,67 @@
+{
+  "task": "skin",
+  "classes": [
+    "mel",
+    "nv",
+    "bcc",
+    "akiec",
+    "bkl",
+    "df",
+    "vasc"
+  ],
+  "class_names": [
+    "melanoma",
+    "mole (nevus)",
+    "basal cell carcinoma",
+    "actinic keratosis / SCC",
+    "benign keratosis",
+    "dermatofibroma",
+    "vascular lesion"
+  ],
+  "input": "image",
+  "input_shape": [
+    1,
+    3,
+    384,
+    384
+  ],
+  "layout": "NCHW, RGB, float32",
+  "output": "logits (apply softmax)",
+  "preprocess": {
+    "stored_shorter_side": 438,
+    "stored_resize": "Lanczos",
+    "stored_format": "JPEG quality 95",
+    "resize_shorter_side": 438,
+    "resize": "bilinear, antialiased",
+    "center_crop": 384,
+    "scale": "pixel / 255",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "tta": "hflip",
+  "tta_help": "none: one run. hflip: also run the left-right mirror image and average the two softmax outputs. flips4: also upside down and both.",
+  "temperature": 0.8616303332415681,
+  "temperature_help": "divide the logits by this before softmax (calibrated confidence; never changes the predicted class)",
+  "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+  "version": "v2",
+  "test_accuracy": 0.7595651264896508,
+  "test_balanced_accuracy": 0.7233682097887284,
+  "test_sensitivity": {
+    "mel": 0.7136986301369863,
+    "nv": 0.7820758330141708,
+    "bcc": 0.7563451776649747,
+    "akiec": 0.736231884057971,
+    "bkl": 0.7368421052631579,
+    "df": 0.3939393939393939,
+    "vasc": 0.9444444444444444
+  },
+  "test_note": "PyTorch FP32 with tta=hflip on 4783 test images"
+}

@@ -1,0 +1,110 @@
+{
+  "router": {
+    "images": 400,
+    "FP32": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0
+    },
+    "MinMax": {
+      "accuracy": 0.828,
+      "balanced_accuracy": 0.739,
+      "agreement_with_fp32": 0.828
+    },
+    "Percentile 99.999": {
+      "accuracy": 0.963,
+      "balanced_accuracy": 0.963,
+      "agreement_with_fp32": 0.963
+    },
+    "Percentile 99.99": {
+      "accuracy": 0.995,
+      "balanced_accuracy": 0.998,
+      "agreement_with_fp32": 0.995
+    },
+    "Percentile 99.9": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "agreement_with_fp32": 1.0
+    }
+  },
+  "skin": {
+    "images": 400,
+    "FP32": {
+      "accuracy": 0.785,
+      "balanced_accuracy": 0.647
+    },
+    "MinMax": {
+      "accuracy": 0.637,
+      "balanced_accuracy": 0.462,
+      "agreement_with_fp32": 0.67
+    },
+    "Percentile 99.999": {
+      "accuracy": 0.725,
+      "balanced_accuracy": 0.601,
+      "agreement_with_fp32": 0.775
+    },
+    "Percentile 99.99": {
+      "accuracy": 0.705,
+      "balanced_accuracy": 0.59,
+      "agreement_with_fp32": 0.78
+    },
+    "Percentile 99.9": {
+      "accuracy": 0.752,
+      "balanced_accuracy": 0.61,
+      "agreement_with_fp32": 0.823
+    }
+  },
+  "chest_xray": {
+    "images": 400,
+    "FP32": {
+      "accuracy": 0.973,
+      "balanced_accuracy": 0.972
+    },
+    "MinMax": {
+      "accuracy": 0.855,
+      "balanced_accuracy": 0.726,
+      "agreement_with_fp32": 0.838
+    },
+    "Percentile 99.999": {
+      "accuracy": 0.96,
+      "balanced_accuracy": 0.931,
+      "agreement_with_fp32": 0.953
+    },
+    "Percentile 99.99": {
+      "accuracy": 0.955,
+      "balanced_accuracy": 0.93,
+      "agreement_with_fp32": 0.963
+    },
+    "Percentile 99.9": {
+      "accuracy": 0.958,
+      "balanced_accuracy": 0.923,
+      "agreement_with_fp32": 0.95
+    }
+  },
+  "brain_mri": {
+    "images": 400,
+    "FP32": {
+      "accuracy": 0.993,
+      "balanced_accuracy": 0.993
+    },
+    "MinMax": {
+      "accuracy": 0.28,
+      "balanced_accuracy": 0.307,
+      "agreement_with_fp32": 0.28
+    },
+    "Percentile 99.999": {
+      "accuracy": 0.93,
+      "balanced_accuracy": 0.932,
+      "agreement_with_fp32": 0.93
+    },
+    "Percentile 99.99": {
+      "accuracy": 0.963,
+      "balanced_accuracy": 0.963,
+      "agreement_with_fp32": 0.963
+    },
+    "Percentile 99.9": {
+      "accuracy": 0.963,
+      "balanced_accuracy": 0.961,
+      "agreement_with_fp32": 0.963
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "backbone": {
+    "candidates": {
+      "convnext_t": 0.7182539204714719,
+      "effv2s": 0.7313056856991037
+    },
+    "chosen": "effv2s"
+  },
+  "router": {
+    "tta": "none",
+    "val_balanced_accuracy": {
+      "none": 0.9997701501685565,
+      "hflip": 0.9997701501685565
+    },
+    "temperature": 0.3632324275831027
+  },
+  "skin": {
+    "tta": "hflip",
+    "val_balanced_accuracy": {
+      "none": 0.7313056856991037,
+      "hflip": 0.7370405202646096,
+      "flips4": 0.7265356009483839
+    },
+    "temperature": 0.8616303332415681
+  },
+  "chest_xray": {
+    "tta": "none",
+    "val_balanced_accuracy": {
+      "none": 0.7934286909557153,
+      "hflip": 0.7918032773892613
+    },
+    "temperature": 1.0371715558507197
+  },
+  "brain_mri": {
+    "tta": "hflip",
+    "val_balanced_accuracy": {
+      "none": 0.9864731080437887,
+      "hflip": 0.9875842191548998
+    },
+    "temperature": 0.5499748397095722
+  }
+}

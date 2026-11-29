@@ -1,0 +1,46 @@
+{
+  "router_fp32": {
+    "images": 100,
+    "max_abs_logit_diff": 1.9073486328125e-06,
+    "mean_abs_logit_diff": 4.784017733072687e-07,
+    "max_abs_prob_diff": 2.980232238769531e-07,
+    "same_prediction": 100,
+    "passed": true,
+    "tolerance": 0.0001,
+    "file": "v2\\router\\router_fp32.onnx",
+    "size_mb": 77.79642295837402
+  },
+  "skin_fp32": {
+    "images": 100,
+    "max_abs_logit_diff": 5.7220458984375e-06,
+    "mean_abs_logit_diff": 8.870421766005165e-07,
+    "max_abs_prob_diff": 1.6391277313232422e-06,
+    "same_prediction": 100,
+    "passed": true,
+    "tolerance": 0.0001,
+    "file": "v2\\skin\\skin_fp32.onnx",
+    "size_mb": 77.81108283996582
+  },
+  "chest_xray_fp32": {
+    "images": 100,
+    "max_abs_logit_diff": 4.26173210144043e-06,
+    "mean_abs_logit_diff": 1.0134280046258937e-06,
+    "max_abs_prob_diff": 1.7881393432617188e-06,
+    "same_prediction": 100,
+    "passed": true,
+    "tolerance": 0.0001,
+    "file": "v2\\chest_xray\\chest_xray_fp32.onnx",
+    "size_mb": 77.79153442382812
+  },
+  "brain_mri_fp32": {
+    "images": 100,
+    "max_abs_logit_diff": 4.32133674621582e-06,
+    "mean_abs_logit_diff": 7.933844017316005e-07,
+    "max_abs_prob_diff": 8.344650268554688e-07,
+    "same_prediction": 100,
+    "passed": true,
+    "tolerance": 0.0001,
+    "file": "v2\\brain_mri\\brain_mri_fp32.onnx",
+    "size_mb": 77.79642295837402
+  }
+}

@@ -1,0 +1,22 @@
+# Versions used to train and test the published models (Python 3.12).
+# PyTorch needs a CUDA build that matches your GPU, for example:
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+torchvision==0.26.0
+timm==1.0.31
+huggingface-hub==2.4.0
+safetensors==0.8.0
+onnx==1.23.2
+onnxscript==0.7.2
+onnxruntime==1.32.0
+numpy==2.5.4
+pandas==3.1.1
+pillow==13.0.0
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+pydicom==3.0.2
+h5py==3.16.0
+kagglehub==1.0.3
+requests==2.34.2
+tqdm==4.70.1

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dheu's teal behind the magnifier: launcher icon and the splash icon's circle -->
+    <color name="ic_launcher_background">#13809A</color>
+    <!-- Page background before Compose draws, and the launch splash (Dheu's Paper canvas) -->
+    <color name="window_background">#EDE9E3</color>
+</resources>

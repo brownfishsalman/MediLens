@@ -1,0 +1,43 @@
+{
+  "task": "chest_xray",
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "class_names": [
+    "normal",
+    "pneumonia"
+  ],
+  "input": "image",
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "layout": "NCHW, RGB, float32",
+  "output": "logits (apply softmax)",
+  "preprocess": {
+    "resize_shorter_side": 256,
+    "resize": "bilinear, antialiased",
+    "center_crop": 224,
+    "scale": "pixel / 255",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "precision": "int8",
+  "quantization": "QAT with distillation from the FP32 model + ONNX Runtime static quantization (QDQ); uint8 activations (U8S8): x86 desktop format",
+  "test_accuracy": 0.9045307443365695,
+  "test_sensitivity": {
+    "NORMAL": 0.7489177489177489,
+    "PNEUMONIA": 0.9974160206718347
+  }
+}

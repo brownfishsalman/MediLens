@@ -1,0 +1,41 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Datasets (download them yourself, see TRAINING.md) and run logs
+/data/
+/logs/
+
+# Model weights: published as GitHub release downloads, not in git.
+# Only the small model description files are kept.
+/models/*
+!/models/final/
+!/models/final_v1/
+/models/final/*.onnx
+/models/final_v1/*.onnx
+*.pt
+
+# Large per-image prediction tables
+/results/predictions/
+/results/v2/predictions/
+
+# Android build output and machine-specific settings
+**/build/
+**/.gradle/
+**/.kotlin/
+**/.cxx/
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml
+
+# Secrets
+kaggle.json
+*.jks
+*.keystore
+.env
+
+# Not part of the project
+/Android App from Gemini/

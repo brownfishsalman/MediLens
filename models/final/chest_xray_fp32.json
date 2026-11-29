@@ -1,0 +1,55 @@
+{
+  "task": "chest_xray",
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA",
+    "OTHER_ABNORMAL"
+  ],
+  "class_names": [
+    "normal",
+    "pneumonia",
+    "other abnormality (not pneumonia)"
+  ],
+  "input": "image",
+  "input_shape": [
+    1,
+    3,
+    384,
+    384
+  ],
+  "layout": "NCHW, RGB, float32",
+  "output": "logits (apply softmax)",
+  "preprocess": {
+    "stored_shorter_side": 438,
+    "stored_resize": "Lanczos",
+    "stored_format": "JPEG quality 95",
+    "resize_shorter_side": 438,
+    "resize": "bilinear, antialiased",
+    "center_crop": 384,
+    "scale": "pixel / 255",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "tta": "none",
+  "tta_help": "none: one run. hflip: also run the left-right mirror image and average the two softmax outputs. flips4: also upside down and both.",
+  "temperature": 1.0371715558507197,
+  "temperature_help": "divide the logits by this before softmax (calibrated confidence; never changes the predicted class)",
+  "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+  "version": "v2",
+  "test_accuracy": 0.7797915722700498,
+  "test_balanced_accuracy": 0.777299164146601,
+  "test_sensitivity": {
+    "NORMAL": 0.8895622895622896,
+    "PNEUMONIA": 0.7015285599356396,
+    "OTHER_ABNORMAL": 0.7408066429418743
+  },
+  "test_note": "PyTorch FP32 with tta=none on 4414 test images"
+}

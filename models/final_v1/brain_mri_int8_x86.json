@@ -1,0 +1,49 @@
+{
+  "task": "brain_mri",
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "class_names": [
+    "glioma",
+    "meningioma",
+    "no tumour",
+    "pituitary tumour"
+  ],
+  "input": "image",
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "layout": "NCHW, RGB, float32",
+  "output": "logits (apply softmax)",
+  "preprocess": {
+    "resize_shorter_side": 256,
+    "resize": "bilinear, antialiased",
+    "center_crop": 224,
+    "scale": "pixel / 255",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "precision": "int8",
+  "quantization": "QAT with distillation from the FP32 model + ONNX Runtime static quantization (QDQ); uint8 activations (U8S8): x86 desktop format",
+  "test_accuracy": 0.9449071108263933,
+  "test_sensitivity": {
+    "glioma": 0.856396866840731,
+    "meningioma": 0.9365482233502538,
+    "notumor": 0.9947916666666666,
+    "pituitary": 0.99
+  }
+}
