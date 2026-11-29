@@ -85,6 +85,8 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        // ScreenshotTest runs the real app (resources and models) under Robolectric.
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -113,9 +115,15 @@ configurations.configureEach {
 }
 
 val modelsDirPath: String = modelsFolder.absolutePath
+// Screenshots for the README (skipped unless asked for):
+//   .\gradlew.bat testDebugUnitTest --tests "*ScreenshotTest" -PscreenshotsDir=<output folder> -PscreenshotImages=<folder from scripts\make_demo_images.py>
+val screenshotsDir: String? = providers.gradleProperty("screenshotsDir").orNull
+val screenshotImages: String? = providers.gradleProperty("screenshotImages").orNull
 tasks.withType<Test>().configureEach {
     systemProperty("modelsDir", modelsDirPath)
-    maxHeapSize = "2g"
+    screenshotsDir?.let { systemProperty("screenshotsDir", it) }
+    screenshotImages?.let { systemProperty("screenshotImages", it) }
+    maxHeapSize = "4g"
     testLogging {
         events("passed", "failed", "skipped")
         showStandardStreams = true
@@ -142,4 +150,7 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.onnxruntime.jvm)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
 }

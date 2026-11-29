@@ -14,6 +14,32 @@ Download `MediLens-1.0.1.apk` from [Releases](https://github.com/brownfishsalman
 and open it on an Android phone (Android 9 or newer, 64-bit). Allow "install unknown apps"
 when asked. The app is large (about 360 MB) because the four AI models are inside it.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/welcome.png" width="200"><br>Welcome</td>
+    <td align="center"><img src="docs/screenshots/home.png" width="200"><br>Home</td>
+    <td align="center"><img src="docs/screenshots/frame.png" width="200"><br>Frame the image</td>
+    <td align="center"><img src="docs/screenshots/analyzing.png" width="200"><br>Checking</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/result-melanoma.png" width="200"><br>Result</td>
+    <td align="center"><img src="docs/screenshots/result-details.png" width="200"><br>More details</td>
+    <td align="center"><img src="docs/screenshots/result-mole.png" width="200"><br>Low concern</td>
+    <td align="center"><img src="docs/screenshots/result-chest.png" width="200"><br>Chest X-ray</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/result-brain.png" width="200"><br>Brain MRI</td>
+    <td align="center"><img src="docs/screenshots/not-supported.png" width="200"><br>Can't check this</td>
+    <td align="center"><img src="docs/screenshots/history.png" width="200"><br>History</td>
+    <td align="center"><img src="docs/screenshots/settings.png" width="200"><br>Settings</td>
+  </tr>
+</table>
+
+The real app with real results from its models, on test images from the public datasets
+below (rendered on a PC with `ScreenshotTest`).
+
 ## What it can detect
 
 | Image | Findings | Right on test images |

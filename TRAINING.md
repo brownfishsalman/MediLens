@@ -73,6 +73,10 @@ $env:JAVA_HOME = "<path to your JDK>"
 .\gradlew.bat testDebugUnitTest assembleDebug
 ```
 
+The README screenshots come from `medilens\app\src\test\...\ScreenshotTest.kt`, which runs
+the real app under Robolectric on images made by `scripts\make_demo_images.py`:
+`.\gradlew.bat testDebugUnitTest --tests "*ScreenshotTest" -PscreenshotsDir=<output folder> -PscreenshotImages=<demo images folder>`.
+
 The JVM tests compare the app's image preparation and model outputs with Python. Regenerate
 their reference files with `.venv\Scripts\python.exe -I scripts\make_android_fixtures.py`
 after changing the Python preprocessing.

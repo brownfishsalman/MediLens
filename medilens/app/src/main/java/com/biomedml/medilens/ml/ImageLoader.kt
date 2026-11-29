@@ -138,6 +138,25 @@ object ImageLoader {
     }
 
     /**
+     * Where R, G and B sit in an ARGB_8888 pixel read from memory as an int. Android
+     * stores the bytes R, G, B, A; Skia on a desktop (Robolectric, used for the README
+     * screenshots) stores B, G, R, A. Measured once on a 1-pixel bitmap.
+     */
+    private val channelShifts: Triple<Int, Int, Int> by lazy {
+        val probe = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
+        probe.setPixel(0, 0, 0xFF102030.toInt()) // R 0x10, G 0x20, B 0x30
+        val bytes = ByteBuffer.allocate(4)
+        probe.copyPixelsToBuffer(bytes)
+        probe.recycle()
+        val little = ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN
+        fun shift(value: Int): Int {
+            val index = (0 until 4).first { bytes.get(it).toInt() == value }
+            return 8 * (if (little) index else 3 - index)
+        }
+        Triple(shift(0x10), shift(0x20), shift(0x30))
+    }
+
+    /**
      * The bitmap's stored RGB values, without the colour conversion getPixels does.
      * Copies straight into the result array (no second full-size buffer).
      */
@@ -149,12 +168,11 @@ object ImageLoader {
             check(argb.rowBytes == w * 4) { "unexpected row padding" }
             val px = IntArray(w * h)
             argb.copyPixelsToBuffer(IntBuffer.wrap(px))
-            // Bytes R, G, B, A read as little-endian ints are 0xAABBGGRR; make them 0x00RRGGBB.
-            val little = ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN
+            // Make each int 0x00RRGGBB, whatever order the bytes have in memory.
+            val (rs, gs, bs) = channelShifts
             for (i in px.indices) {
                 val v = px[i]
-                px[i] = if (little) ((v and 0xFF) shl 16) or (v and 0xFF00) or ((v shr 16) and 0xFF)
-                else (v ushr 8) and 0xFFFFFF
+                px[i] = (((v ushr rs) and 0xFF) shl 16) or (((v ushr gs) and 0xFF) shl 8) or ((v ushr bs) and 0xFF)
             }
             return RgbImage(w, h, px)
         } finally {
